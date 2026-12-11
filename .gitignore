@@ -1,0 +1,45 @@
+# Visual Studio: configuracion local de cada usuario
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.sln.ide
+
+# Resultados de compilacion de los proyectos
+[Bb]in/
+[Oo]bj/
+
+# Pruebas, cobertura y registros generados
+[Tt]est[Rr]esults/
+*.trx
+*.coverage
+*.coveragexml
+*.log
+
+# Paquetes NuGet restaurables. Conservar configuracion y targets compartidos.
+/packages/*
+!/packages/build/
+# packages.config, NuGet.Config y .nuget/ se mantienen versionados.
+
+# Bases de datos locales y copias de seguridad (conservar scripts .sql)
+*.mdf
+*.ndf
+*.ldf
+*.bak
+*.trn
+
+# Archivos temporales y preferencias del sistema
+*.tmp
+*.temp
+~$*
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Mantener bibliotecas locales necesarias; no ignorar DLL globalmente.
+!/Lib/
+!/Lib/**
+# Se conservan .sln, .csproj, .cs, .edmx, .tt, .resx, .aspx y .master,
+# ademas de App.config, Web.config y los scripts SQL.

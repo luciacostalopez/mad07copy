@@ -1,0 +1,85 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="PracticaMAD.Master.cs" Inherits="Es.Udc.DotNet.MiniPortal.Web.PracticaMAD" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <meta charset="utf-8" />
+    <title>PracticaMAD</title>
+    <link href="~/Css/styles.css" rel="stylesheet" type="text/css" />
+    <asp:ContentPlaceHolder ID="head" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div id="window">
+            <!-- Título superior -->
+            <div id="pageTitle">
+                <asp:Localize ID="locHeaderTitle" runat="server" Text="<%$ Resources:Common, headerTitle %>" />
+            </div>
+
+            <!-- Barra de navegación y sesión -->
+            <div id="menu">
+                <span id="menuWelcome">
+                    <asp:Label ID="lblWelcome" runat="server" Visible="false" />
+                </span>
+
+                <span id="menuLinks">
+                    <asp:HyperLink ID="lnkHome" runat="server" NavigateUrl="~/Pages/MainPage.aspx"
+                        Text="<%$ Resources:Common, menuHome %>" />
+
+                    <!-- Enlaces para usuario NO autenticado -->
+                    <asp:PlaceHolder ID="phAnonymous" runat="server">
+                        &nbsp;|&nbsp;
+                        <asp:HyperLink ID="lnkLogin" runat="server" NavigateUrl="~/Pages/User/Authentication.aspx"
+                            Text="<%$ Resources:Common, menuLogin %>" />
+                        &nbsp;|&nbsp;
+                        <asp:HyperLink ID="lnkRegister" runat="server" NavigateUrl="~/Pages/User/Register.aspx"
+                            Text="<%$ Resources:Common, menuRegister %>" />
+                    </asp:PlaceHolder>
+
+                    <!-- Enlaces para usuario AUTENTICADO -->
+                    <asp:PlaceHolder ID="phAuthenticated" runat="server" Visible="false">
+                        &nbsp;|&nbsp;
+                        <asp:HyperLink ID="lnkProfile" runat="server" NavigateUrl="~/Pages/User/UpdateUserProfile.aspx"
+                            Text="<%$ Resources:Common, menuProfile %>" />
+                        &nbsp;|&nbsp;
+                        <asp:LinkButton ID="btnLogout" runat="server" OnClick="btnLogout_Click" CausesValidation="false"
+                            Text="<%$ Resources:Common, menuLogout %>" />
+                    </asp:PlaceHolder>
+                </span>
+
+                <!-- Selector rápido de idioma -->
+                <span style="float: right; margin-right: 10px;">
+                    <asp:Localize ID="locLanguage" runat="server" Text="<%$ Resources:Common, menuLanguage %>" />
+                    <asp:DropDownList ID="ddlLanguage" runat="server" AutoPostBack="true"
+                        OnSelectedIndexChanged="ddlLanguage_SelectedIndexChanged" />
+                </span>
+            </div>
+
+            <!-- Nube de etiquetas visible en toda la aplicación -->
+            <div id="tagCloud">
+                <strong>
+                    <asp:Localize ID="locTagCloudTitle" runat="server" Text="<%$ Resources:Common, tagCloudTitle %>" />
+                </strong>
+                <asp:Repeater ID="rptTagCloud" runat="server">
+                    <ItemTemplate>
+                        <asp:HyperLink ID="lnkTag" runat="server"
+                            NavigateUrl='<%# "~/Pages/Comment/TagComments.aspx?tag=" + Server.UrlEncode(Eval("Nombre").ToString()) %>'
+                            Text='<%# "#" + Eval("Nombre") %>'
+                            Font-Size='<%# Eval("FontSize") %>' />
+                    </ItemTemplate>
+                </asp:Repeater>
+            </div>
+
+            <!-- Contenido específico de cada página -->
+            <div id="content">
+                <asp:ContentPlaceHolder ID="ContentPlaceHolder_Body" runat="server" />
+            </div>
+
+            <!-- Pie de página -->
+            <div id="footer">
+                <asp:Localize ID="locFooter" runat="server" Text="<%$ Resources:Common, footerText %>" />
+            </div>
+        </div>
+    </form>
+</body>
+</html>

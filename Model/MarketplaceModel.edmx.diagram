@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="5470b79d4b2a4318baefed85e649f16f" Name="Diagram1" ZoomLevel="70">
+        <EntityTypeShape EntityType="MarketplaceModel.COMENTARIO" Width="1.5" PointX="5.25" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="MarketplaceModel.ETIQUETA" Width="1.5" PointX="7.5" PointY="7" IsExpanded="true" />
+        <EntityTypeShape EntityType="MarketplaceModel.PRODUCTO" Width="1.5" PointX="3" PointY="7.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="MarketplaceModel.REPORTE" Width="1.5" PointX="7.5" PointY="4.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="MarketplaceModel.USUARIO" Width="1.5" PointX="0.75" PointY="5.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="MarketplaceModel.VALORACION" Width="1.5" PointX="3" PointY="10.875" IsExpanded="true" />
+        <AssociationConnector Association="MarketplaceModel.FK_Comentario_Producto" ManuallyRouted="false" />
+        <AssociationConnector Association="MarketplaceModel.FK_Comentario_Usuario" ManuallyRouted="false" />
+        <AssociationConnector Association="MarketplaceModel.FK_Reporte_Comentario" ManuallyRouted="false" />
+        <AssociationConnector Association="MarketplaceModel.FK_Producto_Usuario" ManuallyRouted="false" />
+        <AssociationConnector Association="MarketplaceModel.FK_Reporte_Usuario" ManuallyRouted="false" />
+        <AssociationConnector Association="MarketplaceModel.FK_Valoracion_Valorante" ManuallyRouted="false" />
+        <AssociationConnector Association="MarketplaceModel.FK_Valoracion_Vendedor" ManuallyRouted="false" />
+        <AssociationConnector Association="MarketplaceModel.COMENTARIO_ETIQUETA" ManuallyRouted="false" />
+        <AssociationConnector Association="MarketplaceModel.FK_Valoracion_Producto" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

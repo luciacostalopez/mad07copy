@@ -1,0 +1,590 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="MarketplaceModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="COMENTARIO">
+          <Key>
+            <PropertyRef Name="ID_Comentario" />
+          </Key>
+          <Property Name="ID_Comentario" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Texto" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="Fecha" Type="datetime" Nullable="false" />
+          <Property Name="ID_Producto" Type="int" Nullable="false" />
+          <Property Name="Login_Autor" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="COMENTARIO_ETIQUETA">
+          <Key>
+            <PropertyRef Name="ID_Comentario" />
+            <PropertyRef Name="Nombre_Etiqueta" />
+          </Key>
+          <Property Name="ID_Comentario" Type="int" Nullable="false" />
+          <Property Name="Nombre_Etiqueta" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ETIQUETA">
+          <Key>
+            <PropertyRef Name="Nombre_Etiqueta" />
+          </Key>
+          <Property Name="Nombre_Etiqueta" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PRODUCTO">
+          <Key>
+            <PropertyRef Name="ID_Producto" />
+          </Key>
+          <Property Name="ID_Producto" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nombre" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="Categoria" Type="tinyint" Nullable="false" />
+          <Property Name="Fecha_Alta" Type="datetime" Nullable="false" />
+          <Property Name="Imagen" Type="varchar" MaxLength="255" />
+          <Property Name="Descripcion" Type="nvarchar(max)" />
+          <Property Name="Login_Vendedor" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="REPORTE">
+          <Key>
+            <PropertyRef Name="ID_Reporte" />
+          </Key>
+          <Property Name="ID_Reporte" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Motivo" Type="tinyint" Nullable="false" />
+          <Property Name="ID_Comentario" Type="int" Nullable="false" />
+          <Property Name="Login_Usuario" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="USUARIO">
+          <Key>
+            <PropertyRef Name="Login" />
+          </Key>
+          <Property Name="Login" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Contrasena" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="Nombre" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Apellidos" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Correo" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Idioma" Type="varchar" MaxLength="50" />
+          <Property Name="Pais" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="VALORACION">
+          <Key>
+            <PropertyRef Name="ID_Valoracion" />
+          </Key>
+          <Property Name="ID_Valoracion" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Puntuacion" Type="int" Nullable="false" />
+          <Property Name="Texto_Comentario" Type="nvarchar(max)" />
+          <Property Name="Fecha" Type="datetime" Nullable="false" />
+          <Property Name="Login_Vendedor_Valorado" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Login_Usuario_Valorante" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="ID_Producto" Type="int" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_CE_Comentario">
+          <End Role="COMENTARIO" Type="Self.COMENTARIO" Multiplicity="1" />
+          <End Role="COMENTARIO_ETIQUETA" Type="Self.COMENTARIO_ETIQUETA" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COMENTARIO">
+              <PropertyRef Name="ID_Comentario" />
+            </Principal>
+            <Dependent Role="COMENTARIO_ETIQUETA">
+              <PropertyRef Name="ID_Comentario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CE_Etiqueta">
+          <End Role="ETIQUETA" Type="Self.ETIQUETA" Multiplicity="1" />
+          <End Role="COMENTARIO_ETIQUETA" Type="Self.COMENTARIO_ETIQUETA" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ETIQUETA">
+              <PropertyRef Name="Nombre_Etiqueta" />
+            </Principal>
+            <Dependent Role="COMENTARIO_ETIQUETA">
+              <PropertyRef Name="Nombre_Etiqueta" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Comentario_Producto">
+          <End Role="PRODUCTO" Type="Self.PRODUCTO" Multiplicity="1" />
+          <End Role="COMENTARIO" Type="Self.COMENTARIO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRODUCTO">
+              <PropertyRef Name="ID_Producto" />
+            </Principal>
+            <Dependent Role="COMENTARIO">
+              <PropertyRef Name="ID_Producto" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Comentario_Usuario">
+          <End Role="USUARIO" Type="Self.USUARIO" Multiplicity="1" />
+          <End Role="COMENTARIO" Type="Self.COMENTARIO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USUARIO">
+              <PropertyRef Name="Login" />
+            </Principal>
+            <Dependent Role="COMENTARIO">
+              <PropertyRef Name="Login_Autor" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Producto_Usuario">
+          <End Role="USUARIO" Type="Self.USUARIO" Multiplicity="1" />
+          <End Role="PRODUCTO" Type="Self.PRODUCTO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USUARIO">
+              <PropertyRef Name="Login" />
+            </Principal>
+            <Dependent Role="PRODUCTO">
+              <PropertyRef Name="Login_Vendedor" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Reporte_Comentario">
+          <End Role="COMENTARIO" Type="Self.COMENTARIO" Multiplicity="1" />
+          <End Role="REPORTE" Type="Self.REPORTE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COMENTARIO">
+              <PropertyRef Name="ID_Comentario" />
+            </Principal>
+            <Dependent Role="REPORTE">
+              <PropertyRef Name="ID_Comentario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Reporte_Usuario">
+          <End Role="USUARIO" Type="Self.USUARIO" Multiplicity="1" />
+          <End Role="REPORTE" Type="Self.REPORTE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USUARIO">
+              <PropertyRef Name="Login" />
+            </Principal>
+            <Dependent Role="REPORTE">
+              <PropertyRef Name="Login_Usuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Valoracion_Producto">
+          <End Role="PRODUCTO" Type="Self.PRODUCTO" Multiplicity="1" />
+          <End Role="VALORACION" Type="Self.VALORACION" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRODUCTO">
+              <PropertyRef Name="ID_Producto" />
+            </Principal>
+            <Dependent Role="VALORACION">
+              <PropertyRef Name="ID_Producto" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Valoracion_Valorante">
+          <End Role="USUARIO" Type="Self.USUARIO" Multiplicity="1" />
+          <End Role="VALORACION" Type="Self.VALORACION" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USUARIO">
+              <PropertyRef Name="Login" />
+            </Principal>
+            <Dependent Role="VALORACION">
+              <PropertyRef Name="Login_Usuario_Valorante" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Valoracion_Vendedor">
+          <End Role="USUARIO" Type="Self.USUARIO" Multiplicity="1" />
+          <End Role="VALORACION" Type="Self.VALORACION" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USUARIO">
+              <PropertyRef Name="Login" />
+            </Principal>
+            <Dependent Role="VALORACION">
+              <PropertyRef Name="Login_Vendedor_Valorado" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="MarketplaceModelStoreContainer">
+          <EntitySet Name="COMENTARIO" EntityType="Self.COMENTARIO" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="COMENTARIO_ETIQUETA" EntityType="Self.COMENTARIO_ETIQUETA" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ETIQUETA" EntityType="Self.ETIQUETA" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PRODUCTO" EntityType="Self.PRODUCTO" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="REPORTE" EntityType="Self.REPORTE" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="USUARIO" EntityType="Self.USUARIO" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="VALORACION" EntityType="Self.VALORACION" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_CE_Comentario" Association="Self.FK_CE_Comentario">
+            <End Role="COMENTARIO" EntitySet="COMENTARIO" />
+            <End Role="COMENTARIO_ETIQUETA" EntitySet="COMENTARIO_ETIQUETA" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CE_Etiqueta" Association="Self.FK_CE_Etiqueta">
+            <End Role="ETIQUETA" EntitySet="ETIQUETA" />
+            <End Role="COMENTARIO_ETIQUETA" EntitySet="COMENTARIO_ETIQUETA" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Comentario_Producto" Association="Self.FK_Comentario_Producto">
+            <End Role="PRODUCTO" EntitySet="PRODUCTO" />
+            <End Role="COMENTARIO" EntitySet="COMENTARIO" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Comentario_Usuario" Association="Self.FK_Comentario_Usuario">
+            <End Role="USUARIO" EntitySet="USUARIO" />
+            <End Role="COMENTARIO" EntitySet="COMENTARIO" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Producto_Usuario" Association="Self.FK_Producto_Usuario">
+            <End Role="USUARIO" EntitySet="USUARIO" />
+            <End Role="PRODUCTO" EntitySet="PRODUCTO" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Reporte_Comentario" Association="Self.FK_Reporte_Comentario">
+            <End Role="COMENTARIO" EntitySet="COMENTARIO" />
+            <End Role="REPORTE" EntitySet="REPORTE" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Reporte_Usuario" Association="Self.FK_Reporte_Usuario">
+            <End Role="USUARIO" EntitySet="USUARIO" />
+            <End Role="REPORTE" EntitySet="REPORTE" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Valoracion_Producto" Association="Self.FK_Valoracion_Producto">
+            <End Role="PRODUCTO" EntitySet="PRODUCTO" />
+            <End Role="VALORACION" EntitySet="VALORACION" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Valoracion_Valorante" Association="Self.FK_Valoracion_Valorante">
+            <End Role="USUARIO" EntitySet="USUARIO" />
+            <End Role="VALORACION" EntitySet="VALORACION" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Valoracion_Vendedor" Association="Self.FK_Valoracion_Vendedor">
+            <End Role="USUARIO" EntitySet="USUARIO" />
+            <End Role="VALORACION" EntitySet="VALORACION" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="MarketplaceModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="COMENTARIO">
+          <Key>
+            <PropertyRef Name="ID_Comentario" />
+          </Key>
+          <Property Name="ID_Comentario" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Texto" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Fecha" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ID_Producto" Type="Int32" Nullable="false" />
+          <Property Name="Login_Autor" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="PRODUCTO" Relationship="Self.FK_Comentario_Producto" FromRole="COMENTARIO" ToRole="PRODUCTO" />
+          <NavigationProperty Name="USUARIO" Relationship="Self.FK_Comentario_Usuario" FromRole="COMENTARIO" ToRole="USUARIO" />
+          <NavigationProperty Name="REPORTE" Relationship="Self.FK_Reporte_Comentario" FromRole="COMENTARIO" ToRole="REPORTE" />
+          <NavigationProperty Name="ETIQUETA" Relationship="Self.COMENTARIO_ETIQUETA" FromRole="COMENTARIO" ToRole="ETIQUETA" />
+        </EntityType>
+        <EntityType Name="ETIQUETA">
+          <Key>
+            <PropertyRef Name="Nombre_Etiqueta" />
+          </Key>
+          <Property Name="Nombre_Etiqueta" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="COMENTARIO" Relationship="Self.COMENTARIO_ETIQUETA" FromRole="ETIQUETA" ToRole="COMENTARIO" />
+        </EntityType>
+        <EntityType Name="PRODUCTO">
+          <Key>
+            <PropertyRef Name="ID_Producto" />
+          </Key>
+          <Property Name="ID_Producto" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nombre" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Categoria" Type="MarketplaceModel.CategoriaEnum" Nullable="false" />
+          <Property Name="Fecha_Alta" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Imagen" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="Descripcion" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Login_Vendedor" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="COMENTARIO" Relationship="Self.FK_Comentario_Producto" FromRole="PRODUCTO" ToRole="COMENTARIO" />
+          <NavigationProperty Name="USUARIO" Relationship="Self.FK_Producto_Usuario" FromRole="PRODUCTO" ToRole="USUARIO" />
+          <NavigationProperty Name="VALORACION" Relationship="MarketplaceModel.FK_Valoracion_Producto" FromRole="PRODUCTO" ToRole="VALORACION" />
+        </EntityType>
+        <EntityType Name="REPORTE">
+          <Key>
+            <PropertyRef Name="ID_Reporte" />
+          </Key>
+          <Property Name="ID_Reporte" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Motivo" Type="MarketplaceModel.MotivoEnum" Nullable="false" />
+          <Property Name="ID_Comentario" Type="Int32" Nullable="false" />
+          <Property Name="Login_Usuario" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="COMENTARIO" Relationship="Self.FK_Reporte_Comentario" FromRole="REPORTE" ToRole="COMENTARIO" />
+          <NavigationProperty Name="USUARIO" Relationship="Self.FK_Reporte_Usuario" FromRole="REPORTE" ToRole="USUARIO" />
+        </EntityType>
+        <EntityType Name="USUARIO">
+          <Key>
+            <PropertyRef Name="Login" />
+          </Key>
+          <Property Name="Login" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Contrasena" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Nombre" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Apellidos" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Correo" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Idioma" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Pais" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="COMENTARIO" Relationship="Self.FK_Comentario_Usuario" FromRole="USUARIO" ToRole="COMENTARIO" />
+          <NavigationProperty Name="PRODUCTO" Relationship="Self.FK_Producto_Usuario" FromRole="USUARIO" ToRole="PRODUCTO" />
+          <NavigationProperty Name="REPORTE" Relationship="Self.FK_Reporte_Usuario" FromRole="USUARIO" ToRole="REPORTE" />
+          <NavigationProperty Name="ValoracionRecibida" Relationship="Self.FK_Valoracion_Valorante" FromRole="USUARIO" ToRole="VALORACION" />
+          <NavigationProperty Name="ValoracionRealizada" Relationship="Self.FK_Valoracion_Vendedor" FromRole="USUARIO" ToRole="VALORACION" />
+        </EntityType>
+        <EntityType Name="VALORACION">
+          <Key>
+            <PropertyRef Name="ID_Valoracion" />
+          </Key>
+          <Property Name="ID_Valoracion" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Puntuacion" Type="Int32" Nullable="false" />
+          <Property Name="Texto_Comentario" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Fecha" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Login_Vendedor_Valorado" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Login_Usuario_Valorante" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="UsuarioVendedor" Relationship="Self.FK_Valoracion_Valorante" FromRole="VALORACION" ToRole="USUARIO" />
+          <NavigationProperty Name="UsuarioValorador" Relationship="Self.FK_Valoracion_Vendedor" FromRole="VALORACION" ToRole="USUARIO" />
+          <Property Name="ID_Producto" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="PRODUCTO" Relationship="MarketplaceModel.FK_Valoracion_Producto" FromRole="VALORACION" ToRole="PRODUCTO" />
+        </EntityType>
+        <Association Name="FK_Comentario_Producto">
+          <End Role="PRODUCTO" Type="Self.PRODUCTO" Multiplicity="1" />
+          <End Role="COMENTARIO" Type="Self.COMENTARIO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRODUCTO">
+              <PropertyRef Name="ID_Producto" />
+            </Principal>
+            <Dependent Role="COMENTARIO">
+              <PropertyRef Name="ID_Producto" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Comentario_Usuario">
+          <End Role="USUARIO" Type="Self.USUARIO" Multiplicity="1" />
+          <End Role="COMENTARIO" Type="Self.COMENTARIO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USUARIO">
+              <PropertyRef Name="Login" />
+            </Principal>
+            <Dependent Role="COMENTARIO">
+              <PropertyRef Name="Login_Autor" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Reporte_Comentario">
+          <End Role="COMENTARIO" Type="Self.COMENTARIO" Multiplicity="1" />
+          <End Role="REPORTE" Type="Self.REPORTE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COMENTARIO">
+              <PropertyRef Name="ID_Comentario" />
+            </Principal>
+            <Dependent Role="REPORTE">
+              <PropertyRef Name="ID_Comentario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Producto_Usuario">
+          <End Role="USUARIO" Type="Self.USUARIO" Multiplicity="1" />
+          <End Role="PRODUCTO" Type="Self.PRODUCTO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USUARIO">
+              <PropertyRef Name="Login" />
+            </Principal>
+            <Dependent Role="PRODUCTO">
+              <PropertyRef Name="Login_Vendedor" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Reporte_Usuario">
+          <End Role="USUARIO" Type="Self.USUARIO" Multiplicity="1" />
+          <End Role="REPORTE" Type="Self.REPORTE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USUARIO">
+              <PropertyRef Name="Login" />
+            </Principal>
+            <Dependent Role="REPORTE">
+              <PropertyRef Name="Login_Usuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Valoracion_Valorante">
+          <End Role="USUARIO" Type="Self.USUARIO" Multiplicity="1" />
+          <End Role="VALORACION" Type="Self.VALORACION" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USUARIO">
+              <PropertyRef Name="Login" />
+            </Principal>
+            <Dependent Role="VALORACION">
+              <PropertyRef Name="Login_Usuario_Valorante" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Valoracion_Vendedor">
+          <End Role="USUARIO" Type="Self.USUARIO" Multiplicity="1" />
+          <End Role="VALORACION" Type="Self.VALORACION" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USUARIO">
+              <PropertyRef Name="Login" />
+            </Principal>
+            <Dependent Role="VALORACION">
+              <PropertyRef Name="Login_Vendedor_Valorado" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="COMENTARIO_ETIQUETA">
+          <End Role="COMENTARIO" Type="Self.COMENTARIO" Multiplicity="*" />
+          <End Role="ETIQUETA" Type="Self.ETIQUETA" Multiplicity="*" />
+        </Association>
+        <EntityContainer Name="Entities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="COMENTARIO" EntityType="Self.COMENTARIO" />
+          <EntitySet Name="ETIQUETA" EntityType="Self.ETIQUETA" />
+          <EntitySet Name="PRODUCTO" EntityType="Self.PRODUCTO" />
+          <EntitySet Name="REPORTE" EntityType="Self.REPORTE" />
+          <EntitySet Name="USUARIO" EntityType="Self.USUARIO" />
+          <EntitySet Name="VALORACION" EntityType="Self.VALORACION" />
+          <AssociationSet Name="FK_Comentario_Producto" Association="Self.FK_Comentario_Producto">
+            <End Role="PRODUCTO" EntitySet="PRODUCTO" />
+            <End Role="COMENTARIO" EntitySet="COMENTARIO" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Comentario_Usuario" Association="Self.FK_Comentario_Usuario">
+            <End Role="USUARIO" EntitySet="USUARIO" />
+            <End Role="COMENTARIO" EntitySet="COMENTARIO" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Reporte_Comentario" Association="Self.FK_Reporte_Comentario">
+            <End Role="COMENTARIO" EntitySet="COMENTARIO" />
+            <End Role="REPORTE" EntitySet="REPORTE" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Producto_Usuario" Association="Self.FK_Producto_Usuario">
+            <End Role="USUARIO" EntitySet="USUARIO" />
+            <End Role="PRODUCTO" EntitySet="PRODUCTO" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Reporte_Usuario" Association="Self.FK_Reporte_Usuario">
+            <End Role="USUARIO" EntitySet="USUARIO" />
+            <End Role="REPORTE" EntitySet="REPORTE" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Valoracion_Valorante" Association="Self.FK_Valoracion_Valorante">
+            <End Role="USUARIO" EntitySet="USUARIO" />
+            <End Role="VALORACION" EntitySet="VALORACION" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Valoracion_Vendedor" Association="Self.FK_Valoracion_Vendedor">
+            <End Role="USUARIO" EntitySet="USUARIO" />
+            <End Role="VALORACION" EntitySet="VALORACION" />
+          </AssociationSet>
+          <AssociationSet Name="COMENTARIO_ETIQUETA" Association="Self.COMENTARIO_ETIQUETA">
+            <End Role="COMENTARIO" EntitySet="COMENTARIO" />
+            <End Role="ETIQUETA" EntitySet="ETIQUETA" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Valoracion_Producto" Association="MarketplaceModel.FK_Valoracion_Producto">
+            <End Role="PRODUCTO" EntitySet="PRODUCTO" />
+            <End Role="VALORACION" EntitySet="VALORACION" />
+          </AssociationSet>
+        </EntityContainer>
+        <Association Name="FK_Valoracion_Producto">
+          <End Type="MarketplaceModel.PRODUCTO" Role="PRODUCTO" Multiplicity="1" />
+          <End Type="MarketplaceModel.VALORACION" Role="VALORACION" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRODUCTO">
+              <PropertyRef Name="ID_Producto" />
+            </Principal>
+            <Dependent Role="VALORACION">
+              <PropertyRef Name="ID_Producto" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EnumType Name="CategoriaEnum" UnderlyingType="Byte">
+          <Member Name="Electronica" Value="0" />
+          <Member Name="Libros" Value="1" />
+          <Member Name="Ropa" Value="2" />
+          <Member Name="Hogar" Value="3" />
+          <Member Name="Deportes" Value="4" />
+          <Member Name="Otros" Value="5" />
+        </EnumType>
+        <EnumType Name="MotivoEnum" UnderlyingType="Byte">
+          <Member Name="Spam" Value="0" />
+          <Member Name="Ofensivo" Value="1" />
+          <Member Name="Inapropiado" Value="2" />
+        </EnumType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="MarketplaceModelStoreContainer" CdmEntityContainer="Entities">
+          <EntitySetMapping Name="COMENTARIO">
+            <EntityTypeMapping TypeName="MarketplaceModel.COMENTARIO">
+              <MappingFragment StoreEntitySet="COMENTARIO">
+                <ScalarProperty Name="ID_Comentario" ColumnName="ID_Comentario" />
+                <ScalarProperty Name="Texto" ColumnName="Texto" />
+                <ScalarProperty Name="Fecha" ColumnName="Fecha" />
+                <ScalarProperty Name="ID_Producto" ColumnName="ID_Producto" />
+                <ScalarProperty Name="Login_Autor" ColumnName="Login_Autor" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ETIQUETA">
+            <EntityTypeMapping TypeName="MarketplaceModel.ETIQUETA">
+              <MappingFragment StoreEntitySet="ETIQUETA">
+                <ScalarProperty Name="Nombre_Etiqueta" ColumnName="Nombre_Etiqueta" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PRODUCTO">
+            <EntityTypeMapping TypeName="MarketplaceModel.PRODUCTO">
+              <MappingFragment StoreEntitySet="PRODUCTO">
+                <ScalarProperty Name="ID_Producto" ColumnName="ID_Producto" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Categoria" ColumnName="Categoria" />
+                <ScalarProperty Name="Fecha_Alta" ColumnName="Fecha_Alta" />
+                <ScalarProperty Name="Imagen" ColumnName="Imagen" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="Login_Vendedor" ColumnName="Login_Vendedor" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="REPORTE">
+            <EntityTypeMapping TypeName="MarketplaceModel.REPORTE">
+              <MappingFragment StoreEntitySet="REPORTE">
+                <ScalarProperty Name="ID_Reporte" ColumnName="ID_Reporte" />
+                <ScalarProperty Name="Motivo" ColumnName="Motivo" />
+                <ScalarProperty Name="ID_Comentario" ColumnName="ID_Comentario" />
+                <ScalarProperty Name="Login_Usuario" ColumnName="Login_Usuario" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="USUARIO">
+            <EntityTypeMapping TypeName="MarketplaceModel.USUARIO">
+              <MappingFragment StoreEntitySet="USUARIO">
+                <ScalarProperty Name="Login" ColumnName="Login" />
+                <ScalarProperty Name="Contrasena" ColumnName="Contrasena" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Apellidos" ColumnName="Apellidos" />
+                <ScalarProperty Name="Correo" ColumnName="Correo" />
+                <ScalarProperty Name="Idioma" ColumnName="Idioma" />
+                <ScalarProperty Name="Pais" ColumnName="Pais" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="VALORACION">
+            <EntityTypeMapping TypeName="MarketplaceModel.VALORACION">
+              <MappingFragment StoreEntitySet="VALORACION">
+                <ScalarProperty Name="ID_Producto" ColumnName="ID_Producto" />
+                <ScalarProperty Name="ID_Valoracion" ColumnName="ID_Valoracion" />
+                <ScalarProperty Name="Puntuacion" ColumnName="Puntuacion" />
+                <ScalarProperty Name="Texto_Comentario" ColumnName="Texto_Comentario" />
+                <ScalarProperty Name="Fecha" ColumnName="Fecha" />
+                <ScalarProperty Name="Login_Vendedor_Valorado" ColumnName="Login_Vendedor_Valorado" />
+                <ScalarProperty Name="Login_Usuario_Valorante" ColumnName="Login_Usuario_Valorante" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="COMENTARIO_ETIQUETA" TypeName="MarketplaceModel.COMENTARIO_ETIQUETA" StoreEntitySet="COMENTARIO_ETIQUETA">
+            <EndProperty Name="COMENTARIO">
+              <ScalarProperty Name="ID_Comentario" ColumnName="ID_Comentario" />
+            </EndProperty>
+            <EndProperty Name="ETIQUETA">
+              <ScalarProperty Name="Nombre_Etiqueta" ColumnName="Nombre_Etiqueta" />
+            </EndProperty>
+          </AssociationSetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Ninguno" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
